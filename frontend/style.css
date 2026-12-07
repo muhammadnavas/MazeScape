@@ -7142,8 +7142,7 @@ body:not(.game-playing) #powerup-notifications {
 }
 
 
-/* Fine-tune uploaded Tom & Jerry artwork: smaller, lower, and visually tucked
-   into the title so the artwork's baseline sits close to the heading. */
+/* Fine-tune the original MazeScape hero artwork and title spacing. */
 #menuButtons .home-character-stage {
   margin-top: 10px;
   margin-bottom: -26px;
