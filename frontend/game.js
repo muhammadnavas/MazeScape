@@ -1121,7 +1121,7 @@ class MazeGame {
  }
  }
  
- // Do not emit particles on Jerry when he collects a power-up.
+ // Do not emit particles on player when he collects a power-up.
  }
  
  updateForScreenChange() {
@@ -1188,8 +1188,8 @@ class MazeGame {
  }
  
  generateMaze() {
- // Accept a maze only when Jerry can reach the cheese AND Tom can reach Jerry.
- // A player-to-exit-only check can leave Tom trapped in a disconnected region.
+ // Accept a maze only when player can reach the cheese AND guardian can reach player.
+ // A player-to-exit-only check can leave guardian trapped in a disconnected region.
  const maxAttempts = 30;
  const ghostSpawn = [
    Math.floor(this.GRID_HEIGHT / 2),
@@ -1214,7 +1214,7 @@ class MazeGame {
      this.maze[y][this.GRID_WIDTH - 1] = 1;
    }
 
-   // Random walls, never covering Jerry, the cheese, or Tom's spawn tile.
+   // Random walls, never covering player, the cheese, or guardian's spawn tile.
    const protectedCells = new Set([
      this.playerPos.join(','),
      this.targetPos.join(','),
@@ -1238,8 +1238,8 @@ class MazeGame {
 
    // Both routes are required before this maze is accepted.
    const jerryCanReachCheese = hasPath(this.playerPos, this.targetPos);
-   const tomCanReachJerry = hasPath(ghostSpawn, this.playerPos);
-   if (jerryCanReachCheese && tomCanReachJerry) {
+   const tomCanReachplayer = hasPath(ghostSpawn, this.playerPos);
+   if (jerryCanReachCheese && tomCanReachplayer) {
      return;
    }
  }
@@ -1295,7 +1295,7 @@ class MazeGame {
  }
  
  movePlayer(dy, dx) {
- // Queue turns until Jerry reaches the center of the current tile.
+ // Queue turns until player reaches the center of the current tile.
  // This prevents diagonal movement and keeps collision checks grid-accurate.
  if (dy === 0 && dx === 0) {
    if (this.playerStepTarget || this.playerDir[0] !== 0 || this.playerDir[1] !== 0) {
@@ -1494,7 +1494,7 @@ class MazeGame {
  this.playerStepTarget = null;
  this.stopAfterStep = false;
  
- // No particles are emitted from Jerry on respawn; keep his sprite visually clean.
+ // No particles are emitted from player on respawn; keep his sprite visually clean.
 
  if (this.lives <= 0) {
  // Deduct points for losing - new scoring system
@@ -1580,7 +1580,7 @@ class MazeGame {
  const playerX = offsetX + Math.floor(this.playerPosFloat[1] * GRID_SIZE);
  const playerY = offsetY + Math.floor(this.playerPosFloat[0] * GRID_SIZE);
  
- // Draw Jerry without the colored glow/background effect.
+ // Draw player without the colored glow/background effect.
  // Main player with texture
  this.textureManager.drawTexturedRect(this.ctx, 'player', playerX, playerY, GRID_SIZE, GRID_SIZE, currentTime);
  
