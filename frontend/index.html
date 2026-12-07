@@ -4,7 +4,7 @@
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Maze Escape Game Online — Play MazeScape Free</title>
- <meta name="description" content="Play MazeScape, a free online maze escape game. Navigate tricky mazes, dodge the ghost, collect power-ups, and find the cheese on mobile or desktop—no download needed.">
+ <meta name="description" content="Play MazeScape, an original free browser maze game. Navigate shifting corridors, avoid the maze guardian, use power-ups and explore an interactive A* pathfinding lab.">
  <meta name="robots" content="index, follow, max-image-preview:large">
  <meta name="google-site-verification" content="d9L1kqPW7XKcF8ijWI9Eut_4idIkUMuJ-ScqlnthRKQ" />
  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3178890004220108"
@@ -16,12 +16,11 @@
  <meta property="og:type" content="website">
  <meta property="og:site_name" content="MazeScape">
  <meta property="og:title" content="Maze Escape Game Online — Play MazeScape Free">
- <meta property="og:description" content="Play this free online maze escape game: dodge the ghost, collect power-ups, and find the cheese. Works in your browser on mobile and desktop.">
+ <meta property="og:description" content="Play an original browser maze game, explore practical maze guides and experiment with an interactive A* pathfinding lab.">
  <meta property="og:url" content="https://maze-scape.vercel.app/">
  <meta name="twitter:card" content="summary">
  <meta name="twitter:title" content="Maze Escape Game Online — Play MazeScape Free">
- <meta name="twitter:description" content="Play a free online maze escape game. Dodge ghosts, collect power-ups, and find the cheese—no download required.">
- <link rel="preload" as="image" href="assets/pngwing.png" fetchpriority="high">
+ <meta name="twitter:description" content="Play an original browser maze game, explore practical maze guides and experiment with an interactive A* pathfinding lab.">
  <link rel="stylesheet" href="style.css">
  <link rel="stylesheet" href="desktop.css">
  <link rel="stylesheet" href="site-pages.css">
@@ -59,9 +58,7 @@
  <div class="menu-buttons" id="menuButtons">
  <!-- Game Title -->
  <div class="home-hero">
- <div class="home-character-stage" aria-label="Tom and Jerry">
-   <img class="home-hero-art" src="assets/pngwing.png" alt="Tom and Jerry peeking playfully from opposite sides of the MazeScape title" width="500" height="399" loading="eager" decoding="async" fetchpriority="high">
- </div>
+ <div class="home-character-stage" aria-label="Original MazeScape explorer and maze guardian artwork"><img class="home-hero-art" src="assets/mazescape-characters.svg" alt="Original MazeScape explorer facing a mysterious maze guardian" width="520" height="320" loading="eager" decoding="async" fetchpriority="high"></div>
  <div class="home-title-block">
  <h1 class="main-title">MAZESCAPE</h1>
  <p class="main-subtitle">Navigate • Survive • Escape</p>
@@ -219,34 +216,24 @@
  </div>
 
  <!-- Helpful game information for visitors and search engines -->
- <section class="site-content" aria-labelledby="mazescape-guide-title">
-  <div class="site-content-inner">
-   <p class="site-eyebrow">EXPLORE · PLAN · ESCAPE</p>
-   <h2 id="mazescape-guide-title">A free online maze escape game</h2>
-   <p>MazeScape is a browser-based maze game where you explore a changing maze, avoid a pursuing ghost, collect power-ups and find the exit. Play on desktop or mobile without downloading an app or creating an account.</p>
-   <h3>How to play MazeScape</h3>
-   <ol>
-    <li>Start a new run and study the maze layout.</li>
-    <li>Use your keyboard or the on-screen mobile controls to navigate the corridors.</li>
-    <li>Watch the ghost, manage your remaining lives and collect useful power-ups.</li>
-    <li>Reach the exit while making the most of your time and score.</li>
-   </ol>
-   <h3>Power-ups and survival</h3>
-   <p>Speed Surge helps you move quickly, Ghost Freeze gives you a moment to escape danger, and Wall Breaker can help you open a route through the maze. Use each ability when it gives you a clear advantage.</p>
-   <h3>How A* pathfinding works</h3>
-   <p>The ghost uses pathfinding to navigate the maze. A* evaluates possible routes using the cost already travelled and a heuristic estimate of the remaining distance. Learn about the search formula, maze strategy and power-ups in our <a href="/learn.html">MazeScape game guides</a>.</p>
-   <div class="site-panel">
-    <h3>About this project</h3>
-    <p>MazeScape is an independent project built with HTML, CSS, JavaScript and Canvas. Gameplay and scoring run in your browser; the game does not require an account, database or online leaderboard.</p>
-    <p><a href="/about.html">About MazeScape</a> · <a href="/contact.html">Contact and feedback</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
-   </div>
-  </div>
- </section>
+ <section class="site-content" aria-labelledby="mazescape-guide-title"><div class="site-content-inner">
+<p class="site-eyebrow">AN ORIGINAL BROWSER GAME · BUILT FOR CURIOUS MINDS</p>
+<h2 id="mazescape-guide-title">Explore a maze that makes you think</h2>
+<p>MazeScape is an independently developed, single-player maze chase game. Each run places you in a grid of corridors: find a route to the goal, keep track of the pursuing guardian, and decide when to use a power-up. The game runs locally in your browser, with no player account or download required.</p>
+<h3>What makes a run interesting?</h3><p>The challenge is not simply moving toward the exit. A corridor can become a dead end, a short route can bring you too close to the guardian, and a power-up can change which route is safest. You have to read the space around you and adapt as the run unfolds.</p>
+<div class="site-guide-grid">
+<article><h3>Learn the controls</h3><p>See the keyboard and touch controls, understand the objective, and learn what the score and lives indicators mean.</p><a href="/how-to-play.html">Read how to play →</a></article>
+<article><h3>Plan a safer route</h3><p>Recognise dead ends, use intersections deliberately, and decide when to spend a temporary ability.</p><a href="/maze-strategy.html">Explore maze strategy →</a></article>
+<article><h3>Experiment with A*</h3><p>Change a grid, place walls and run the same A* search idea used by the game's pathfinding system.</p><a href="/pathfinding-lab.html">Open the interactive pathfinding lab →</a></article>
+</div>
+<h3>Built around a real pathfinding algorithm</h3><p>The project includes a JavaScript A* implementation. It scores candidate grid cells using the cost from the start and a Manhattan-distance estimate to the goal. The interactive lab lets you see how walls and route choices affect a search.</p>
+<div class="site-panel"><h3>About the project</h3><p>MazeScape is an independent browser game built with HTML, CSS, JavaScript and the Canvas API. The maze, movement, enemy behaviour and scoring are handled in the browser. There is no login, player profile or online leaderboard.</p><p><a href="/about.html">About MazeScape</a> · <a href="/learn.html">All game guides</a> · <a href="/contact.html">Contact and feedback</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p></div>
+</div></section>
  <footer class="site-footer">
   <div class="site-footer-inner">
    <div><a class="site-brand" href="/">MazeScape</a><p>Navigate. Survive. Escape.</p></div>
    <nav aria-label="Footer navigation">
-    <a href="/learn.html">Learn</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a>
+    <a href="/learn.html">Guides</a><a href="/how-to-play.html">How to play</a><a href="/pathfinding-lab.html">A* Lab</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a>
    </nav>
   </div>
   <p class="site-footer-inner">MazeScape is an independent browser game. Please play respectfully and review the site policies before using third-party services.</p>

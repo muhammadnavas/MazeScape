@@ -247,122 +247,31 @@ class TextureManager {
  }
  
  createPlayerTexture() {
-  // Flat, clean Jerry sprite — no glow, gradients, shadows or glossy effects.
-  const canvas = document.createElement('canvas');
-  canvas.width = GRID_SIZE * 3;
-  canvas.height = GRID_SIZE * 3;
-  const ctx = canvas.getContext('2d');
-  ctx.scale(3, 3);
-  const s = GRID_SIZE;
-  const ellipse = (x, y, rx, ry, color) => {
-   ctx.fillStyle = color;
-   ctx.beginPath();
-   ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
-   ctx.fill();
-  };
-
-  // Tail and feet.
-  ctx.strokeStyle = '#8B542D'; ctx.lineWidth = 1.2; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(13, 27); ctx.quadraticCurveTo(5, 30, 3, 35); ctx.stroke();
-  ellipse(14, 33, 5, 2.5, '#8B542D');
-  ellipse(26, 33, 5, 2.5, '#8B542D');
-
-  // Ears and pink inner ears.
-  ellipse(10.5, 11, 6.2, 7, '#8B542D');
-  ellipse(29.5, 11, 6.2, 7, '#8B542D');
-  ellipse(10.5, 11, 3.8, 4.6, '#E99A9A');
-  ellipse(29.5, 11, 3.8, 4.6, '#E99A9A');
-
-  // Body, arms and cream belly.
-  ellipse(20, 27, 8.2, 8.5, '#A9632E');
-  ellipse(12.7, 26, 3.2, 5.1, '#B97535');
-  ellipse(27.3, 26, 3.2, 5.1, '#B97535');
-  ellipse(20, 29, 5.8, 5.4, '#D99A53');
-
-  // Head and muzzle.
-  ellipse(20, 17.5, 13.1, 12.4, '#B97535');
-  ellipse(20, 22, 8.8, 5.8, '#F2D5A0');
-  ellipse(14.3, 21, 4.8, 3.8, '#F2D5A0');
-  ellipse(25.7, 21, 4.8, 3.8, '#F2D5A0');
-
-  // Simple cartoon eyes, nose and smile.
-  ellipse(15.5, 15.5, 3.5, 4.6, '#FFF8E9');
-  ellipse(24.5, 15.5, 3.5, 4.6, '#FFF8E9');
-  ellipse(16.5, 16.1, 1.6, 2.8, '#29201B');
-  ellipse(25.5, 16.1, 1.6, 2.8, '#29201B');
-  ellipse(20, 21, 1.5, 1.1, '#6B3329');
-
-  ctx.strokeStyle = '#6B3329'; ctx.lineWidth = 0.75;
-  ctx.beginPath();
-  ctx.moveTo(20, 21.5); ctx.quadraticCurveTo(18, 24, 16.4, 22.5);
-  ctx.moveTo(20, 21.5); ctx.quadraticCurveTo(22, 24, 23.6, 22.5);
-  ctx.stroke();
-
-  // Whiskers.
-  ctx.strokeStyle = '#F2D5A0'; ctx.lineWidth = 0.65;
-  ctx.beginPath();
-  ctx.moveTo(13, 21); ctx.lineTo(5, 19);
-  ctx.moveTo(13, 23); ctx.lineTo(5, 24);
-  ctx.moveTo(27, 21); ctx.lineTo(35, 19);
-  ctx.moveTo(27, 23); ctx.lineTo(35, 24);
-  ctx.stroke();
-
-  this.textures.player = canvas;
+  // Original MazeScape explorer: a teal-cloaked wayfinder drawn with Canvas primitives.
+  const canvas=document.createElement('canvas');canvas.width=GRID_SIZE*3;canvas.height=GRID_SIZE*3;
+  const ctx=canvas.getContext('2d');ctx.scale(3,3);
+  const ellipse=(x,y,rx,ry,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();};
+  ellipse(14,32,5,2.8,'#263B3D');ellipse(26,32,5,2.8,'#263B3D');
+  ctx.fillStyle='#247D78';ctx.beginPath();ctx.moveTo(20,17);ctx.lineTo(31,30);ctx.quadraticCurveTo(20,36,9,30);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#E9C66D';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(20,22);ctx.lineTo(20,33);ctx.stroke();
+  ellipse(20,16,12,12,'#1A5555');ellipse(20,17,8.2,8.4,'#E7B98A');
+  ctx.fillStyle='#173D43';ctx.beginPath();ctx.arc(20,13.5,9.2,Math.PI,Math.PI*2);ctx.fill();
+  ellipse(17,17,1.1,1.6,'#17282B');ellipse(23,17,1.1,1.6,'#17282B');
+  ctx.strokeStyle='#915E4C';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(20,19,2.5,.2,2.8);ctx.stroke();
+  ellipse(27,26,2.2,2.2,'#E7C56B');ellipse(27,26,.8,.8,'#6B4A28');
+  this.textures.player=canvas;
  }
  
  createGhostTexture() {
-  // 3D-styled Tom: cool grey fur, sculpted ears, specular highlights and glossy eyes.
-  const canvas = document.createElement('canvas');
-  canvas.width=GRID_SIZE*4;canvas.height=GRID_SIZE*4;
-  const ctx=canvas.getContext('2d');ctx.scale(4,4);
-  const s=GRID_SIZE,cx=20;
-  const ball=(x,y,rx,ry,stops)=>{
-   const g=ctx.createRadialGradient(x-rx*.35,y-ry*.42,1,x,y,Math.max(rx,ry)*1.35);
-   stops.forEach(([p,c])=>g.addColorStop(p,c));
-   ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();
-  };
-  const stroke=(color,width)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';};
-  const aura=ctx.createRadialGradient(20,20,3,20,20,25);
-  aura.addColorStop(0,'rgba(192,178,129,.22)');aura.addColorStop(1,'rgba(192,178,129,0)');
-  ctx.fillStyle=aura;ctx.fillRect(0,0,s,s);
-  ctx.fillStyle='rgba(0,0,0,.42)';ctx.beginPath();ctx.ellipse(21,34,12,3,0,0,Math.PI*2);ctx.fill();
-
-  // Tail, paws and torso are shaded separately to imply rounded volume.
-  stroke('#626975',2.2);ctx.beginPath();ctx.moveTo(26,29);ctx.bezierCurveTo(36,29,36,36,31,37);ctx.stroke();
-  ball(14,33,5,2.5,[[0,'#B5BBC4'],[.55,'#7B828E'],[1,'#454B55']]);
-  ball(26,33,5,2.5,[[0,'#B5BBC4'],[.55,'#7B828E'],[1,'#454B55']]);
-  ball(20,27,8.5,9,[[0,'#C5CAD1'],[.35,'#9299A4'],[.78,'#727985'],[1,'#444A54']]);
-  ball(12.5,26,3.1,5,[[0,'#B9BEC6'],[.6,'#858C97'],[1,'#4B515B']]);
-  ball(27.5,26,3.1,5,[[0,'#B9BEC6'],[.6,'#858C97'],[1,'#4B515B']]);
-  ball(20,29,5.8,5.5,[[0,'#F4F1EB'],[.7,'#B7BBC1'],[1,'#6F7580']]);
-
-  // Pointed ears with shaded outer edges and pink inner surfaces.
-  const ear=ctx.createLinearGradient(7,2,33,17);
-  ear.addColorStop(0,'#C3C8D0');ear.addColorStop(.38,'#9299A4');ear.addColorStop(1,'#515762');
-  ctx.fillStyle=ear;ctx.beginPath();
-  ctx.moveTo(7,16);ctx.lineTo(6,2);ctx.lineTo(17,10);ctx.lineTo(23,10);ctx.lineTo(34,2);ctx.lineTo(33,16);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#D98F9B';ctx.beginPath();
-  ctx.moveTo(9,12);ctx.lineTo(8.5,5.5);ctx.lineTo(15,10.5);ctx.closePath();
-  ctx.moveTo(25,10.5);ctx.lineTo(31.5,5.5);ctx.lineTo(31,12);ctx.closePath();ctx.fill();
-
-  ball(20,17.5,13,11.5,[[0,'#D4D8DE'],[.25,'#AEB4BE'],[.6,'#9299A4'],[.88,'#727985'],[1,'#4A505A']]);
-  ball(15,15.5,3.8,4.6,[[0,'#FFF0A0'],[.45,'#E5C65B'],[1,'#8D7A32']]);
-  ball(25,15.5,3.8,4.6,[[0,'#FFF0A0'],[.45,'#E5C65B'],[1,'#8D7A32']]);
-  ball(16,16,1.5,3,[[0,'#54565A'],[.5,'#22252B'],[1,'#08090B']]);
-  ball(26,16,1.5,3,[[0,'#54565A'],[.5,'#22252B'],[1,'#08090B']]);
-  ball(15.5,14.8,.7,.8,[[0,'#FFFFFF'],[1,'#DDE6F0']]);
-  ball(25.5,14.8,.7,.8,[[0,'#FFFFFF'],[1,'#DDE6F0']]);
-
-  ball(15.8,21,5.3,4,[[0,'#FFFFFF'],[.7,'#F4F0E8'],[1,'#AEB3BB']]);
-  ball(24.2,21,5.3,4,[[0,'#FFFFFF'],[.7,'#F4F0E8'],[1,'#AEB3BB']]);
-  ball(20,18.6,2.1,1.4,[[0,'#F8B2BC'],[.65,'#D58A98'],[1,'#884D5B']]);
-  stroke('#515762',.7);ctx.beginPath();
-  ctx.moveTo(20,19.5);ctx.lineTo(20,22.2);
-  ctx.moveTo(20,22.2);ctx.quadraticCurveTo(18,24.2,16.5,22.5);
-  ctx.moveTo(20,22.2);ctx.quadraticCurveTo(22,24.2,23.5,22.5);
-  ctx.moveTo(12,20);ctx.lineTo(4.5,18);ctx.moveTo(12,22);ctx.lineTo(4.5,24);
-  ctx.moveTo(28,20);ctx.lineTo(35.5,18);ctx.moveTo(28,22);ctx.lineTo(35.5,24);ctx.stroke();
-
+  // Original MazeScape guardian: an abstract shadow creature with luminous eyes.
+  const canvas=document.createElement('canvas');canvas.width=GRID_SIZE*3;canvas.height=GRID_SIZE*3;
+  const ctx=canvas.getContext('2d');ctx.scale(3,3);
+  const g=ctx.createRadialGradient(20,13,2,20,20,19);g.addColorStop(0,'#8B83B8');g.addColorStop(.55,'#514B78');g.addColorStop(1,'#25243C');
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(20,5);ctx.bezierCurveTo(8,5,7,15,8,24);ctx.lineTo(5,32);ctx.lineTo(13,28);ctx.lineTo(19,33);ctx.lineTo(25,28);ctx.lineTo(34,32);ctx.lineTo(31,22);ctx.bezierCurveTo(34,11,29,5,20,5);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#BDECE7';ctx.beginPath();ctx.ellipse(15,17,3.3,4.2,-.18,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(25,17,3.3,4.2,.18,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#182A3A';ctx.beginPath();ctx.ellipse(15.5,18,1.2,2.1,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(24.5,18,1.2,2.1,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#D8A93D';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(20,21);ctx.lineTo(20,25);ctx.stroke();
+  ctx.fillStyle='rgba(189,236,231,.22)';ctx.beginPath();ctx.ellipse(20,35,11,2.5,0,0,Math.PI*2);ctx.fill();
   this.textures.ghost=canvas;
  }
  
@@ -1212,7 +1121,7 @@ class MazeGame {
  }
  }
  
- // Do not emit particles on Jerry when he collects a power-up.
+ // Do not emit particles on player when he collects a power-up.
  }
  
  updateForScreenChange() {
@@ -1279,8 +1188,8 @@ class MazeGame {
  }
  
  generateMaze() {
- // Accept a maze only when Jerry can reach the cheese AND Tom can reach Jerry.
- // A player-to-exit-only check can leave Tom trapped in a disconnected region.
+ // Accept a maze only when player can reach the cheese AND guardian can reach player.
+ // A player-to-exit-only check can leave guardian trapped in a disconnected region.
  const maxAttempts = 30;
  const ghostSpawn = [
    Math.floor(this.GRID_HEIGHT / 2),
@@ -1305,7 +1214,7 @@ class MazeGame {
      this.maze[y][this.GRID_WIDTH - 1] = 1;
    }
 
-   // Random walls, never covering Jerry, the cheese, or Tom's spawn tile.
+   // Random walls, never covering player, the cheese, or guardian's spawn tile.
    const protectedCells = new Set([
      this.playerPos.join(','),
      this.targetPos.join(','),
@@ -1329,8 +1238,8 @@ class MazeGame {
 
    // Both routes are required before this maze is accepted.
    const jerryCanReachCheese = hasPath(this.playerPos, this.targetPos);
-   const tomCanReachJerry = hasPath(ghostSpawn, this.playerPos);
-   if (jerryCanReachCheese && tomCanReachJerry) {
+   const tomCanReachplayer = hasPath(ghostSpawn, this.playerPos);
+   if (jerryCanReachCheese && tomCanReachplayer) {
      return;
    }
  }
@@ -1386,7 +1295,7 @@ class MazeGame {
  }
  
  movePlayer(dy, dx) {
- // Queue turns until Jerry reaches the center of the current tile.
+ // Queue turns until player reaches the center of the current tile.
  // This prevents diagonal movement and keeps collision checks grid-accurate.
  if (dy === 0 && dx === 0) {
    if (this.playerStepTarget || this.playerDir[0] !== 0 || this.playerDir[1] !== 0) {
@@ -1585,7 +1494,7 @@ class MazeGame {
  this.playerStepTarget = null;
  this.stopAfterStep = false;
  
- // No particles are emitted from Jerry on respawn; keep his sprite visually clean.
+ // No particles are emitted from player on respawn; keep his sprite visually clean.
 
  if (this.lives <= 0) {
  // Deduct points for losing - new scoring system
@@ -1671,7 +1580,7 @@ class MazeGame {
  const playerX = offsetX + Math.floor(this.playerPosFloat[1] * GRID_SIZE);
  const playerY = offsetY + Math.floor(this.playerPosFloat[0] * GRID_SIZE);
  
- // Draw Jerry without the colored glow/background effect.
+ // Draw player without the colored glow/background effect.
  // Main player with texture
  this.textureManager.drawTexturedRect(this.ctx, 'player', playerX, playerY, GRID_SIZE, GRID_SIZE, currentTime);
  
