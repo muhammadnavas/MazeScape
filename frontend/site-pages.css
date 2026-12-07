@@ -35,3 +35,17 @@
 .site-page .page-cta { display: inline-flex; margin-top: 14px; padding: 11px 18px; border-radius: 10px; background: #d8a93d; color: #211714; font-weight: 800; text-decoration: none; }
 .site-page .updated { color: #a99b89; font-size: 13px; }
 @media (max-width: 600px) { .site-footer-inner { align-items: flex-start; flex-direction: column; } }
+
+/* Guide cards and interactive learning tools */
+.site-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+.site-guide-grid article{padding:20px;border:1px solid rgba(216,169,61,.25);border-radius:14px;background:rgba(255,255,255,.035)}
+.site-guide-grid article h3{margin-top:0}.site-guide-grid article p{margin:10px 0 14px}.site-guide-grid article a{font-weight:700}
+@media(max-width:720px){.site-guide-grid{grid-template-columns:1fr}}
+.site-page .lab-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.site-page .lab-toolbar button{border:1px solid #8f7544;border-radius:9px;padding:10px 14px;background:#352321;color:#fff;font:inherit;cursor:pointer}
+.site-page .lab-toolbar button.primary{background:#d8a93d;color:#211714;font-weight:700}
+.site-page .lab-grid{display:grid;grid-template-columns:repeat(11,minmax(20px,1fr));gap:3px;max-width:550px;margin:20px auto}
+.site-page .lab-cell{aspect-ratio:1;border:1px solid #55443b;border-radius:4px;background:#e7ddc9;cursor:pointer}
+.site-page .lab-cell.wall{background:#352321}.site-page .lab-cell.path{background:#d8a93d}.site-page .lab-cell.start{background:#247d78}.site-page .lab-cell.goal{background:#8b83b8}.site-page .lab-cell.visited{background:#b8d9d2}
+.site-page .lab-cell:focus-visible{outline:3px solid #d8a93d;outline-offset:2px}
+.site-page .lab-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.site-page .lab-legend span{display:inline-flex;align-items:center;gap:6px}.site-page .lab-swatch{width:13px;height:13px;border-radius:3px;display:inline-block}
